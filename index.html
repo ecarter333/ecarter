@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mapping 1920 Portland | Neighborhood Demographics</title>
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+display: flex;
+height: 100vh;
+overflow: hidden;
+color: #222;
+}
+/* Left Sidebar (Mapping Inequality style) */
+#sidebar {
+width: 380px;
+max-width: 100vw;
+background: #faf9f6;
+border-right: 1px solid #d6d3cb;
+display: flex;
+flex-direction: column;
+z-index: 1000;
+
+box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+}
+#sidebar-header {
+padding: 20px;
+background: #23272a;
+color: #f8f8f8;
+}
+#sidebar-header h1 {
+font-size: 1.25rem;
+letter-spacing: 0.3px;
+margin-bottom: 4px;
+}
+#sidebar-header p {
+font-size: 0.85rem;
+color: #bbb;
+}
+/* Variable Switcher Dropdown */
+#controls {
+padding: 14px 20px;
+background: #efede7;
+border-bottom: 1px solid #d6d3cb;
+}
+#controls label {
+display: block;
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+color: #555;
+margin-bottom: 6px;
+}
+#metric-select {
+width: 100%;
+padding: 8px 10px;
+font-size: 0.9rem;
+border: 1px solid #bbb;
+border-radius: 4px;
+background: #fff;
+}
+/* Dynamic Neighborhood Dossier Area */
+#info-panel {
+padding: 20px;
+overflow-y: auto;
+flex: 1;
+}
+.placeholder-text {
+color: #666;
+font-size: 0.95rem;
+line-height: 1.5;
+margin-top: 10px;
+}
+.nbhd-title {
+font-size: 1.4rem;
+font-weight: 700;
+border-bottom: 2px solid #23272a;
+padding-bottom: 6px;
+margin-bottom: 14px;
+}
+.stat-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 18px;
+}
+.stat-card {
+background: #fff;
+border: 1px solid #e0ddd5;
+padding: 10px 12px;
+border-radius: 4px;
+}
+.stat-card .label {
+
+font-size: 0.75rem;
+text-transform: uppercase;
+color: #666;
+}
+.stat-card .value {
+font-size: 1.25rem;
+font-weight: 700;
+margin-top: 2px;
+color: #1a365d;
+}
+.section-heading {
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: #444;
+margin: 16px 0 8px 0;
+border-bottom: 1px solid #ddd;
+padding-bottom: 4px;
+}
+/* Horizontal Bar Chart for Race & Ancestry */
+.bar-row {
+margin-bottom: 8px;
+font-size: 0.85rem;
+}
+.bar-label {
+display: flex;
+justify-content: space-between;
+margin-bottom: 3px;
+}
+.bar-track {
+background: #e5e2dc;
+height: 8px;
+border-radius: 4px;
+overflow: hidden;
+}
+.bar-fill {
+background: #2b6cb0;
+height: 100%;
+}
+/* Map Container */
+#map {
+flex: 1;
+height: 100%;
+}
+/* Legend */
+.legend {
+background: rgba(255, 255, 255, 0.94);
+padding: 10px 14px;
+border-radius: 4px;
+box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+font-size: 12px;
+line-height: 18px;
+color: #333;
+}
+.legend i {
+width: 16px;
+height: 16px;
+float: left;
+margin-right: 8px;
+opacity: 0.8;
+}
+@media (max-width: 768px) {
+body { flex-direction: column-reverse; }
+#sidebar { width: 100%; height: 45vh; border-right: none; border-top: 1px solid #ccc; }
+#map { height: 55vh; }
+}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+<div id="sidebar-header">
+<h1>Portland Census Explorer (1920)</h1>
+<p>Historical neighborhood demographics from IPUMS microdata</p>
+</div>
+<div id="controls">
+<label for="metric-select">Map Color Layer</label>
+<select id="metric-select">
+<option value="homeownership_rate">Homeownership Rate (%)</option>
+<option value="pct_foreign_born">Foreign-Born Residents (%)</option>
+<option value="pct_white">White Residents (%)</option>
+</select>
+</div>
+<div id="info-panel">
+<p class="placeholder-text">
+Click any neighborhood on the map to inspect its 1920 homeownership rates, racial composition, top anc
+</p>
+</div>
+</aside>
+<main id="map"></main>
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
